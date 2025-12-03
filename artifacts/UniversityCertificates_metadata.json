@@ -1,0 +1,318 @@
+{
+	"compiler": {
+		"version": "0.8.13+commit.abaa5c0e"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [],
+				"stateMutability": "nonpayable",
+				"type": "constructor"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "certId",
+						"type": "uint256"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "studentWallet",
+						"type": "address"
+					}
+				],
+				"name": "CertificateIssued",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "certId",
+						"type": "uint256"
+					}
+				],
+				"name": "CertificateRevoked",
+				"type": "event"
+			},
+			{
+				"inputs": [],
+				"name": "admin",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"name": "certificates",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "certId",
+						"type": "uint256"
+					},
+					{
+						"internalType": "string",
+						"name": "studentName",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "courseName",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "grade",
+						"type": "string"
+					},
+					{
+						"internalType": "uint16",
+						"name": "yearOfPassing",
+						"type": "uint16"
+					},
+					{
+						"internalType": "address",
+						"name": "studentWallet",
+						"type": "address"
+					},
+					{
+						"internalType": "enum UniversityCertificates.CertStatus",
+						"name": "status",
+						"type": "uint8"
+					},
+					{
+						"internalType": "uint256",
+						"name": "issuedAt",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"name": "certificatesOf",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "studentWallet",
+						"type": "address"
+					}
+				],
+				"name": "getCertificatesOf",
+				"outputs": [
+					{
+						"internalType": "uint256[]",
+						"name": "",
+						"type": "uint256[]"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "string",
+						"name": "studentName",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "courseName",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "grade",
+						"type": "string"
+					},
+					{
+						"internalType": "uint16",
+						"name": "yearOfPassing",
+						"type": "uint16"
+					},
+					{
+						"internalType": "address",
+						"name": "studentWallet",
+						"type": "address"
+					}
+				],
+				"name": "issueCertificate",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "certId",
+						"type": "uint256"
+					}
+				],
+				"name": "revokeCertificate",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "certId",
+						"type": "uint256"
+					}
+				],
+				"name": "verifyCertificate",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "isValid",
+						"type": "bool"
+					},
+					{
+						"components": [
+							{
+								"internalType": "uint256",
+								"name": "certId",
+								"type": "uint256"
+							},
+							{
+								"internalType": "string",
+								"name": "studentName",
+								"type": "string"
+							},
+							{
+								"internalType": "string",
+								"name": "courseName",
+								"type": "string"
+							},
+							{
+								"internalType": "string",
+								"name": "grade",
+								"type": "string"
+							},
+							{
+								"internalType": "uint16",
+								"name": "yearOfPassing",
+								"type": "uint16"
+							},
+							{
+								"internalType": "address",
+								"name": "studentWallet",
+								"type": "address"
+							},
+							{
+								"internalType": "enum UniversityCertificates.CertStatus",
+								"name": "status",
+								"type": "uint8"
+							},
+							{
+								"internalType": "uint256",
+								"name": "issuedAt",
+								"type": "uint256"
+							}
+						],
+						"internalType": "struct UniversityCertificates.Certificate",
+						"name": "cert",
+						"type": "tuple"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {
+				"getCertificatesOf(address)": {
+					"notice": "Get all certificate IDs of a student wallet"
+				},
+				"issueCertificate(string,string,string,uint16,address)": {
+					"notice": "Issue a new certificate to a student"
+				},
+				"revokeCertificate(uint256)": {
+					"notice": "Revoke a certificate (e.g. issued by mistake)"
+				},
+				"verifyCertificate(uint256)": {
+					"notice": "Verify if a certificate is valid (Active)"
+				}
+			},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"UniversityVerification.sol": "UniversityCertificates"
+		},
+		"evmVersion": "london",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"UniversityVerification.sol": {
+			"keccak256": "0x3a8d606eb59dbcd7bf821a98be467d5dedd6e9fa1d08a7bd8312fe65ef80e99a",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://241dd77e83ae6474fb87a740410ad45105a12b61450d555a9a9253e8121c7f88",
+				"dweb:/ipfs/QmZjL6e2SWPbESBGUZ1oFnFkGfNEHfDgs4UKuZE5WSEMv5"
+			]
+		}
+	},
+	"version": 1
+}
